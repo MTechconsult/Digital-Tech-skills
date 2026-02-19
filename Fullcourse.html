@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Smart Online Tech Skills</title>  
+<style>  
+*{  
+    margin:0;  
+    padding:0;  
+    box-sizing:border-box;  
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;  
+}  
+  
+body{  
+    background:#f4f7fb;  
+    color:#333;  
+    line-height:1.6;  
+}  
+  
+/* HERO SECTION */  
+.hero{  
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),   
+    url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');  
+    background-size:cover;  
+    background-position:center;  
+    height:100vh;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    text-align:center;  
+    color:#fff;  
+    padding:20px;  
+}  
+  
+.hero h1{  
+    font-size:3rem;  
+    margin-bottom:20px;  
+    animation:fadeIn 2s ease-in-out;  
+}  
+  
+.hero p{  
+    font-size:1.3rem;  
+    max-width:700px;  
+    margin:0 auto 30px;  
+    animation:fadeIn 3s ease-in-out;  
+}  
+  
+.btn{  
+    display:inline-block;  
+    padding:15px 35px;  
+    background:#ff6600;  
+    color:#fff;  
+    text-decoration:none;  
+    border-radius:30px;  
+    font-weight:bold;  
+    transition:0.3s ease;  
+    border:none;  
+    cursor:pointer;  
+}  
+  
+.btn:hover{  
+    background:#e05500;  
+    transform:scale(1.05);  
+}  
+  
+/* SECTION */  
+.section{  
+    padding:70px 20px;  
+    text-align:center;  
+    max-width:1100px;  
+    margin:auto;  
+}  
+  
+.section h2{  
+    font-size:2.2rem;  
+    margin-bottom:20px;  
+    color:#111;  
+}  
+  
+.section p{  
+    max-width:800px;  
+    margin:auto;  
+    margin-bottom:20px;  
+}  
+  
+/* FEATURES */  
+.features{  
+    display:flex;  
+    flex-wrap:wrap;  
+    gap:30px;  
+    justify-content:center;  
+    margin-top:40px;  
+}  
+  
+.card{  
+    background:#fff;  
+    padding:30px;  
+    width:300px;  
+    border-radius:10px;  
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);  
+    transition:0.3s;  
+}  
+  
+.card:hover{  
+    transform:translateY(-10px);  
+}  
+  
+.card h3{  
+    margin-bottom:15px;  
+    color:#ff6600;  
+}  
+  
+/* COURSE TABS */  
+.course-container {  
+    display: flex;  
+    flex-wrap: wrap;  
+    gap: 25px;  
+    justify-content: center;  
+    margin-top: 40px;  
+}  
+  
+.course-tab {  
+    width: 320px;  
+    height: 200px;  
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  
+    border-radius: 15px;  
+    cursor: pointer;  
+    position: relative;  
+    overflow: hidden;  
+    transition: transform 0.3s ease, box-shadow 0.3s ease;  
+    color: white;  
+    display: flex;  
+    flex-direction: column;  
+    justify-content: center;  
+    align-items: center;  
+    padding: 20px;  
+    text-align: center;  
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);  
+}  
+  
+.course-tab:hover {  
+    transform: translateY(-5px);  
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);  
+}  
+  
+.course-tab h3{  
+    font-size: 1.4rem;  
+    margin-bottom: 15px;  
+    color: white;  
+}  
+  
+.course-tab p {  
+    opacity: 0.9;  
+    font-size: 0.95rem;  
+}  
+  
+/* LOADING STATES */  
+.loading {  
+    background: linear-gradient(135deg, #ff6600 0%, #e05500 100%) !important;  
+}  
+  
+.loading-icon {  
+    width: 50px;  
+    height: 50px;  
+    border: 4px solid rgba(255,255,255,0.3);  
+    border-top: 4px solid white;  
+    border-radius: 50%;  
+    animation: spin 1s linear infinite;  
+    margin-bottom: 15px;  
+}  
+  
+.loading-text {  
+    font-size: 1.1rem;  
+    font-weight: bold;  
+}  
+  
+.content-hidden {  
+    display: none;  
+}  
+  
+.course-content {  
+    background: rgba(255,255,255,0.95);  
+    color: #333;  
+    padding: 25px;  
+    border-radius: 10px;  
+    margin-top: 15px;  
+    max-width: 90%;  
+    animation: slideUp 0.5s ease-out;  
+}  
+  
+/* FOOTER */  
+footer{  
+    background:#111;  
+    color:#fff;  
+    padding:30px;  
+    text-align:center;  
+}  
+  
+/* ANIMATIONS */  
+@keyframes fadeIn{  
+    from{opacity:0; transform:translateY(20px);}  
+    to{opacity:1; transform:translateY(0);}  
+}  
+  
+@keyframes spin {  
+    0% { transform: rotate(0deg); }  
+    100% { transform: rotate(360deg); }  
+}  
+  
+@keyframes slideUp {  
+    from {  
+        opacity: 0;  
+        transform: translateY(20px);  
+    }  
+    to {  
+        opacity: 1;  
+        transform: translateY(0);  
+    }  
+}  
+  
+@media(max-width:768px){  
+    .hero h1{  
+        font-size:2.2rem;  
+    }  
+    .course-tab {  
+        width: 100%;  
+        max-width: 350px;  
+    }  
+}  
+</style>  
+</head>  
+<body>  
+<!-- HERO -->  
+<section class="hero">  
+    <div>  
+        <h1>Turn Your Smartphone Into a Money-Making Machine</h1>  
+        <p>Welcome to Smart Online Tech Skills Acquisition — where your smartphone becomes your gateway to income, remote jobs, and financial independence.</p>  
+        <a href="#courses" class="btn">Start Your Digital Journey Today</a>  
+    </div>  
+</section>  
+
+<!-- ABOUT -->  
+<section class="section">  
+    <h2>You Don't Need a Laptop to Start</h2>  
+    <p>Many people believe they need expensive tools before learning digital skills. That's not true.    
+    With the right knowledge, your smartphone alone can outperform others using advanced laptops.</p>  
+    <p>This course was created for dreamers who feel limited. You don't need to wait.    
+    You can start now. Start with what you have.</p>
+</section>  
+
+<!-- COURSES -->  
+<section class="section" id="courses">  
+    <h2>3 Powerful Smartphone Digital Skills</h2>  
+    <div class="features">  
+        <div class="card">  
+            <h3>Smartphone Graphic Design</h3>  
+            <p>Create stunning designs and logos that look like they were made on a laptop.</p>  
+        </div>  
+        <div class="card">  
+            <h3>Remote Job Skill Preparation</h3>  
+            <p>Learn digital skills that qualify you to apply for remote gigs confidently.</p>  
+        </div>  
+        <div class="card">  
+            <h3>Income Building Strategies</h3>  
+            <p>Turn your smartphone skills into real income streams and grow financially.</p>  
+        </div>  
+    </div>
+</section>  
+
+<!-- COURSE BREAKDOWN -->  
+<section class="section">  
+    <h2>Breakdown of Courses Available for Smartphone Users</h2>  
+    <p><strong>Here there are three step-by-step simplified and comprehensive practical video examples and explanations—Tech/digital skills you can learn with your smartphone.</strong> You don't even need a high-end phone to take part in this course. All you need is Android or iPhone (iOS). <em>A smartphone can work</em>, so do not get it confused. <strong>This is YOUR opportunity.</strong></p>  
+    <div class="course-container">  
+        <!-- Course 1 -->  
+        <div class="course-tab" onclick="loadCourse(1, this)">  
+            <h3>📱 Smartphone Graphic Design Course</h3>  
+            <p>Master professional design skills on any smartphone. <strong>Click here</strong> to begin.</p>  
+            <div class="loading-icon content-hidden"></div>  
+            <div class="loading-text content-hidden">Redirecting access to the course please wait...</div>  
+            <div class="course-content content-hidden">  
+                <a href="https://mtechconsult.github.io/smartphone-GD-course-/" class="btn" style="margin-bottom:15px; display:inline-block;">Click here for full course details</a>
+                <h4>What's Inside:</h4>  
+                <ul style="text-align: left; margin-top: 10px;">  
+                    <li>✓ Professional design tools for smartphones</li>  
+                    <li>✓ Step-by-step project tutorials</li>  
+                </ul>  
+            </div>  
+        </div>  
+  
+        <!-- Course 2 -->  
+        <div class="course-tab" onclick="loadCourse(2, this)">  
+            <h3>🎨 Smartphone Logo Design Course</h3>  
+            <p>Create premium logos that win clients. <strong>Click here</strong> to begin.</p>  
+            <div class="loading-icon content-hidden"></div>  
+            <div class="loading-text content-hidden">Redirecting access to the course please wait...</div>  
+            <div class="course-content content-hidden">  
+                <a href="https://mtechconsult.github.io/Smartphone-LD-course-/" class="btn" style="margin-bottom:15px; display:inline-block;">Click here for full course details</a>
+                <h4>What's Inside:</h4>  
+                <ul style="text-align: left; margin-top: 10px;">  
+                    <li>✓ Logo design psychology</li>  
+                    <li>✓ Brand identity systems</li>  
+                </ul>  
+            </div>  
+        </div>  
+  
+        <!-- Course 3 -->  
+        <div class="course-tab" onclick="loadCourse(3, this)">  
+            <h3>✨ Smartphone Whiteboard Animation Course</h3>  
+            <p>Produce stunning explainer videos. <strong>Click here</strong> to begin.</p>  
+            <div class="loading-icon content-hidden"></div>  
+            <div class="loading-text content-hidden">Redirecting access to the course please wait...</div>  
+            <div class="course-content content-hidden">  
+                <a href="https://your-link-here.com/whiteboard-animation-course" class="btn" style="margin-bottom:15px; display:inline-block;">Click here for full course details</a>
+                <h4>What's Inside:</h4>  
+                <ul style="text-align: left; margin-top: 10px;">  
+                    <li>✓ Hand-drawn animation techniques</li>  
+                    <li>✓ Viral video formulas</li>  
+                </ul>  
+            </div>  
+        </div>  
+    </div>  
+</section>  
+
+<!-- CTA -->  
+<section class="section">  
+    <h2>Start Where You Are. Use What You Have.</h2>  
+    <p>Don't limit yourself because you don't own a laptop.    
+    Your smartphone is powerful. With the right knowledge, you can build income, fund better tools, and create your own opportunities.</p>  
+    <a href="#" class="btn">Enroll Now & Transform Your Future</a>
+</section>  
+
+<footer>  
+    <p>© 2026 Smart Online Tech Skills | Empowering Digital Success</p>  
+</footer>  
+
+<script>  
+function loadCourse(courseId, tab) {  
+    // Hide original content  
+    const originalContent = tab.querySelector('h3').parentNode.children[1];  
+    const courseContent = tab.querySelector('.course-content');  
+    originalContent.style.display = 'none';  
+  
+    // Show loading state  
+    const loadingIcon = tab.querySelector('.loading-icon');  
+    const loadingText = tab.querySelector('.loading-text');  
+    loadingIcon.classList.remove('content-hidden');  
+    loadingText.classList.remove('content-hidden');  
+    tab.classList.add('loading');  
+  
+    // Simulate loading for 2.5 seconds  
+    setTimeout(() => {  
+        loadingIcon.classList.add('content-hidden');  
+        loadingText.classList.add('content-hidden');  
+        courseContent.classList.remove('content-hidden');  
+        tab.classList.remove('loading');  
+    }, 2500);  
+}  
+</script>  
+</body>  
+</html>
